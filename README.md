@@ -52,5 +52,5 @@ https://www.kavak.com/mx/blog/sedes-de-kavak-en-mexico
 
 Para comenzar seguir los pasos descriptions en [GETTING STARTED](./docs/GETTING_STARTED.md)
 
-Para ejecutar en agente desde Whatsapp debes seguir los pasos descriptos en el siguiente [KAKVA_AGENT_STARTUP](./docs/KAKVA_AGENT_STARTUP.md)
+Para ejecutar en agente desde Whatsapp debes seguir los pasos descriptos en [KAKVA_AGENT_STARTUP](./docs/KAKVA_AGENT_STARTUP.md)
 
