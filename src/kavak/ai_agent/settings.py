@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     QDRANT_API_KEY: str | None
     QDRANT_URL: str
 
+    LANGFUSE_TRACKING: bool = False
 
     TOTAL_MESSAGES_SUMMARY_TRIGGER: int = 20
     TOTAL_MESSAGES_AFTER_SUMMARY: int = 5

@@ -5,6 +5,8 @@ from functools import lru_cache
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode
 
+from langfuse.langchain import CallbackHandler
+
 from kavak.ai_agent.graph.state import State
 from kavak.ai_agent.graph.tools import get_tools
 
@@ -22,14 +24,18 @@ class GraphBuilder:
 
     def __init__(self):
         self.logger = logging.getLogger(__name__)
+        self.tracking = settings.LANGFUSE_TRACKING
+        self.langfuse_handler = None
         self.graph = None
-
 
     async def compile(self, checkpointer):
         graph_builder = await self._create_workflow_graph()
+
+        if (self.tracking):
+            self.langfuse_handler = CallbackHandler()
+            return graph_builder.compile(checkpointer=checkpointer).with_config({"callbacks": [self.langfuse_handler]})
+
         return graph_builder.compile(checkpointer=checkpointer)
-
-
 
     @lru_cache(maxsize=1)
     async def _create_workflow_graph(self):
@@ -51,7 +57,6 @@ class GraphBuilder:
 
         graph_builder.add_edge("memory_extraction_node", "memory_injection_node")
         graph_builder.add_edge("memory_injection_node", "conversation_node")
-        #graph_builder.add_conditional_edges("conversation_node", tools_condition)
 
         graph_builder.add_conditional_edges("conversation_node", self._custom_tools_condition, {
                 "tools": "tools",

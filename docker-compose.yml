@@ -33,6 +33,10 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - QDRANT_API_KEY=None
       - QDRANT_URL=http://qdrant:6333
+      - OTEL_SERVICE_NAME="chainlit-service"
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY}
+      - LANGFUSE_BASE_URL=http://host.docker.internal:3000
     restart: unless-stopped
     volumes: 
       - ./short_term_memory:/app/data
@@ -53,6 +57,10 @@ services:
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - QDRANT_API_KEY=None
       - QDRANT_URL=http://qdrant:6333
+      - OTEL_SERVICE_NAME="whatsapp-service"
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY}
+      - LANGFUSE_BASE_URL=http://host.docker.internal:3000
       - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
       - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
       - TWILIO_WHATSAPP_NUMBER=${TWILIO_WHATSAPP_NUMBER}

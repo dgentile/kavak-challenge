@@ -52,7 +52,6 @@ async def whatsapp_handler(request: Request, From: str = Form(...), Body: str = 
     content = message
     # Process message through the graph agent
     async with AsyncSqliteSaver.from_conn_string(settings.SHORT_TERM_MEMORY_DB_PATH) as short_term_memory:
-        #graph = await graph_builder.compile(checkpointer=short_term_memory)
         graph_builder = GraphBuilder()
         graph = await graph_builder.compile(checkpointer=short_term_memory)
 
