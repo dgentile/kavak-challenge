@@ -12,10 +12,10 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def get_tools():
+async def get_tools():
 
-    #return get_mcp_tools()
-    return [search_brands, search_vehicles, financing_plans_calculator, get_kavak_info]
+    return await get_mcp_tools()
+    #return [search_brands, search_vehicles, financing_plans_calculator, get_kavak_info]
 
 
 ################ Langchain Tools ################
@@ -103,7 +103,7 @@ def get_kavak_info():
 
 
 ################ MCP Tools ################
-def get_mcp_tools():    
+async def get_mcp_tools():    
     
     client = MultiServerMCPClient(  
             {
@@ -113,7 +113,7 @@ def get_mcp_tools():
                 } 
             }
         )
-    return asyncio.run(client.get_tools())
+    return await client.get_tools()
 
 
 ################################

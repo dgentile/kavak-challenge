@@ -6,7 +6,7 @@ from fastapi import APIRouter, Request, Response, Form
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
-from kavak.ai_agent.graph import graph_builder
+from kavak.ai_agent.graph.graph import GraphBuilder
 from kavak.ai_agent.settings import settings
 
 from twilio.rest import Client
@@ -52,7 +52,10 @@ async def whatsapp_handler(request: Request, From: str = Form(...), Body: str = 
     content = message
     # Process message through the graph agent
     async with AsyncSqliteSaver.from_conn_string(settings.SHORT_TERM_MEMORY_DB_PATH) as short_term_memory:
-        graph = graph_builder.compile(checkpointer=short_term_memory)
+        #graph = await graph_builder.compile(checkpointer=short_term_memory)
+        graph_builder = GraphBuilder()
+        graph = await graph_builder.compile(checkpointer=short_term_memory)
+
         await graph.ainvoke(
             {"messages": [HumanMessage(content=content)]},
             {"configurable": {"thread_id": session_id}},
@@ -64,8 +67,8 @@ async def whatsapp_handler(request: Request, From: str = Form(...), Body: str = 
     response_message = output_state.values["messages"][-1].content
     
     logger.info(f"Response to {from_number} -> {response_message}")
-    await send_response(From, response_message)
-    return Response(content="Message processed", status_code=200)
+    #await send_response(From, response_message)
+    return Response(content=f"Response: {response_message}", status_code=200)
 
 
 async def send_response(to_number, message) -> None:

@@ -28,7 +28,10 @@ class MemoryManager:
     def __init__(self):
         self.vector_store = get_vector_store()
         self.logger = logging.getLogger(__name__)
-        self.llm = get_model_for_memory_manager().with_structured_output(MemoryAnalysis)
+
+    async def async_init(self):
+        model = await get_model_for_memory_manager()
+        self.llm = model.with_structured_output(MemoryAnalysis)
 
     async def _analyze_memory(self, message: str) -> MemoryAnalysis:
         """Analyze a message to determine importance and format if needed."""
@@ -74,6 +77,8 @@ class MemoryManager:
             return ""
         return "\n".join(f"- {memory}" for memory in memories)
 
-def get_memory_manager() -> MemoryManager:
+async def get_memory_manager() -> MemoryManager:
     """Get a MemoryManager instance."""
-    return MemoryManager()
+    memory_manager = MemoryManager()
+    await memory_manager.async_init()
+    return memory_manager

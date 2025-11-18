@@ -3,7 +3,7 @@ import chainlit as cl
 from langchain_core.messages import AIMessageChunk, HumanMessage
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 
-from kavak.ai_agent.graph import graph_builder
+from kavak.ai_agent.graph.graph import GraphBuilder
 from kavak.ai_agent.settings import settings
 
 # Configure the root logger to output to the console
@@ -30,7 +30,10 @@ async def on_message(message: cl.Message):
 
     async with cl.Step(type="run"):
         async with AsyncSqliteSaver.from_conn_string(settings.SHORT_TERM_MEMORY_DB_PATH) as short_term_memory:
-            graph = graph_builder.compile(checkpointer=short_term_memory)
+            #graph = await graph_builder.compile(checkpointer=short_term_memory)
+            graph_builder = GraphBuilder()
+            graph = await graph_builder.compile(checkpointer=short_term_memory)
+
             async for chunk in graph.astream(
                 {"messages": [HumanMessage(content=content)]},
                 {"configurable": {"thread_id": thread_id}},

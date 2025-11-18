@@ -16,7 +16,7 @@ async def conversation_node(state: State, config: RunnableConfig):
 
     memory_context = state.get("memory_context", "")
 
-    chain = get_character_response_chain(state.get("summary", ""))
+    chain = await get_character_response_chain(state.get("summary", ""))
 
     response = await chain.ainvoke(
         {
@@ -36,7 +36,7 @@ async def summarize_conversation_node(state: State, config: RunnableConfig):
         return {}
 
     logger.info("----- summarizing ------")
-    model = get_chat_model()
+    model = await get_chat_model()
     summary = state.get("summary", "")
 
     if summary:
@@ -66,7 +66,7 @@ async def memory_extraction_node(state: State):
     if not state["messages"]:
         return {}
 
-    memory_manager = get_memory_manager()
+    memory_manager = await get_memory_manager()
     await memory_manager.extract_and_store_memories(state["messages"][-1])
     return {}
 
@@ -75,7 +75,7 @@ async def memory_injection_node(state: State):
     logger.info("----- memory_injection_node ------")
 
     """Retrieve and inject relevant memories into the system prompt."""
-    memory_manager = get_memory_manager()
+    memory_manager = await get_memory_manager()
 
     # Get relevant memories based on recent conversation
     recent_context = " ".join([m.content for m in state["messages"][-3:]])

@@ -4,8 +4,8 @@ from kavak.ai_agent.core.prompts import SYSTEM_PROMPT
 from kavak.ai_agent.models.models import get_chat_model
 
 
-def get_character_response_chain(summary: str = ""):
-    model = get_chat_model()
+async def get_character_response_chain(summary: str = ""):
+    model = await get_chat_model()
     system_message = SYSTEM_PROMPT
 
     if summary:

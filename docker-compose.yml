@@ -1,18 +1,18 @@
 services:
-  apiserver:
-    build: 
-      context: .
-      dockerfile: Dockerfile.api
-    ports:
-      - "8090:8090"
-    restart: unless-stopped
-  # mcpserver:
-  #   build:
+  # apiserver:
+  #   build: 
   #     context: .
-  #     dockerfile: Dockerfile.mcp
+  #     dockerfile: Dockerfile.api
   #   ports:
-  #     - "8091:8091"
+  #     - "8090:8090"
   #   restart: unless-stopped
+  mcpserver:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    ports:
+      - "8091:8091"
+    restart: unless-stopped
   qdrant:
     image: qdrant/qdrant:latest
     ports:
@@ -38,8 +38,8 @@ services:
       - ./short_term_memory:/app/data
     depends_on:
       - qdrant
-      - apiserver
-      #- mcpserver
+      #- apiserver
+      - mcpserver
   whatsapp:
     build:
       context: .
@@ -61,5 +61,5 @@ services:
       - ./short_term_memory:/app/data
     depends_on:
       - qdrant
-      - apiserver
-      #- mcpserver
+      #- apiserver
+      - mcpserver

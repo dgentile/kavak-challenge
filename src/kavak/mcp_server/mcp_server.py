@@ -93,7 +93,7 @@ async def get_brands(min_price: float = 0, max_price: float = 0, brand: str = ""
     if brand:
         query += " and brand = :brand COLLATE NOCASE;"
 
-
+    db.row_factory = None
     cursor = db.cursor()
     cursor.execute(query, 
         {"min_price": min_price, "max_price":max_price, "brand":brand})

@@ -4,30 +4,30 @@ from langchain_groq import ChatGroq
 from kavak.ai_agent.graph.tools import get_tools
 from kavak.ai_agent.settings import settings
 
-def get_chat_model(temperature: float = 0.7):
+async def get_chat_model(temperature: float = 0.7):
 
     # Get Tools
-    tools = get_tools()
+    tools = await get_tools()
     if settings.AGENT_MODELS == "OpenAI":
-        return getOpenAIModel(tools, temperature)
+        return await _getOpenAIModel(tools, temperature)
     elif settings == "Groq":
-        return getGropModel(tools, temperature)
+        return await _getGropModel(tools, temperature)
 
     return None
     
-def get_model_for_memory_manager(temperature=0.1, max_retries=2):
+async def get_model_for_memory_manager(temperature=0.1, max_retries=2):
 
     if settings.AGENT_MODELS == "OpenAI":
-        return getOpenAISmallModel(temperature, max_retries)
+        return await _getOpenAISmallModel(temperature, max_retries)
     elif settings == "Groq":
-        return getGroqSmallModel(temperature, max_retries)
+        return await _getGroqSmallModel(temperature, max_retries)
 
     return None
     
 
 
 ############ OpenAI Models ############
-def getOpenAIModel(tools, temperature: float = 0.7):
+async def _getOpenAIModel(tools, temperature: float = 0.7):
     llm = ChatOpenAI(
             api_key= settings.OPENAI_API_KEY,
             model = settings.OPENAI_TEXT_MODEL_NAME, 
@@ -36,7 +36,7 @@ def getOpenAIModel(tools, temperature: float = 0.7):
     return llm.bind_tools(tools)
 
 
-def getOpenAISmallModel(temperature=0.1, max_retries=2):
+async def _getOpenAISmallModel(temperature=0.1, max_retries=2):
     return ChatOpenAI(
             api_key= settings.OPENAI_API_KEY,
             model = settings.OPENAI_SMALL_TEXT_MODEL_NAME, 
@@ -45,7 +45,7 @@ def getOpenAISmallModel(temperature=0.1, max_retries=2):
 
 
 ############ Groq Models ############
-def getGropModel(tools, temperature: float = 0.7):
+async def _getGropModel(tools, temperature: float = 0.7):
     llm = ChatGroq(
         api_key = settings.GROQ_API_KEY,
         model_name = settings.GROQ_TEXT_MODEL_NAME,
@@ -54,7 +54,7 @@ def getGropModel(tools, temperature: float = 0.7):
     return llm.bind_tools(tools)
 
 
-def getGroqSmallModel(temperature=0.1, max_retries=2):
+async def _getGroqSmallModel(temperature=0.1, max_retries=2):
     return ChatGroq(
         api_key = settings.GROQ_API_KEY,
         model_name = settings.GROQ_SMALL_TEXT_MODEL_NAME,
