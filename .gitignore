@@ -321,6 +321,6 @@ generated_images/
 .files   
 chainlit.md
 src/ai_companion/modules/memory/short_term/*.db
-long_term_memory/
+knowledge_data_store/
 short_term_memory/
 .langgraph_api/

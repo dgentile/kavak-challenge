@@ -27,7 +27,7 @@ async def get_model_for_memory_manager(temperature=0.1, max_retries=2):
 
 
 ############ OpenAI Models ############
-async def _getOpenAIModel(tools, temperature: float = 0.7):
+async def _getOpenAIModel(tools, temperature: float = 0.2):
     llm = ChatOpenAI(
             api_key= settings.OPENAI_API_KEY,
             model = settings.OPENAI_TEXT_MODEL_NAME, 
@@ -45,7 +45,7 @@ async def _getOpenAISmallModel(temperature=0.1, max_retries=2):
 
 
 ############ Groq Models ############
-async def _getGropModel(tools, temperature: float = 0.7):
+async def _getGropModel(tools, temperature: float = 0.2):
     llm = ChatGroq(
         api_key = settings.GROQ_API_KEY,
         model_name = settings.GROQ_TEXT_MODEL_NAME,

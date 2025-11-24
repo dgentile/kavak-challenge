@@ -66,8 +66,8 @@ async def whatsapp_handler(request: Request, From: str = Form(...), Body: str = 
     response_message = output_state.values["messages"][-1].content
     
     logger.info(f"Response to {from_number} -> {response_message}")
-    #await send_response(From, response_message)
-    return Response(content=f"Response: {response_message}", status_code=200)
+    await send_response(From, response_message)
+    return Response(content="Message processed", status_code=200)
 
 
 async def send_response(to_number, message) -> None:

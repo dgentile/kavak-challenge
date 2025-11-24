@@ -4,6 +4,9 @@ FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim
 # Install the project into `/app`
 WORKDIR /app
 
+RUN mkdir -p /data/json
+COPY data/json /data/json
+
 # Set environment variables (e.g., set Python to run in unbuffered mode)
 ENV PYTHONUNBUFFERED 1
 
@@ -13,9 +16,9 @@ RUN apt-get update && apt-get install -y \
     g++ \
     && rm -rf /var/lib/apt/lists/*
 
-
 # Copy the dependency management files (lock file and pyproject.toml) first
-COPY uv.lock pyproject.toml README.md catalog_dump.sql /app/
+COPY uv.lock pyproject.toml README.md /app/
+
 
 # Install the application dependencies
 RUN uv sync --frozen --no-cache
@@ -34,7 +37,7 @@ RUN uv pip install -e .
 VOLUME ["/app/data"]
 
 # Expose the port
-EXPOSE 8090
+EXPOSE 8091
 
 # Run the FastAPI app using uvicorn
-CMD ["fastapi", "run", "kavak/api_server/api_server.py", "--host", "0.0.0.0", "--port", "8090"]
+CMD ["fastapi", "run", "kavak/catalog_rag_tool/vehicles_catalog_ingest_api.py", "--host", "0.0.0.0", "--port", "8092"]

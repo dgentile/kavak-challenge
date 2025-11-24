@@ -1,95 +1,53 @@
-import asyncio
+import logging
+from pydantic import BaseModel
+
 from langchain_core.tools import tool
-import requests
-
 from langchain_community.document_loaders import WebBaseLoader
-
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
-import logging
+from kavak.catalog_rag_tool.catalog_manager import get_catalog_manager
+from kavak.ai_agent.settings import settings
 
 
 logger = logging.getLogger(__name__)
+catalog_manager = get_catalog_manager()
 
 
 async def get_tools():
+    mcp_tools = await get_mcp_tools()   
+    return mcp_tools + [catalog_retriever, get_kavak_info]
 
-    return await get_mcp_tools()
-    #return [search_brands, search_vehicles, financing_plans_calculator, get_kavak_info]
 
+# ################ Langchain Tools ################
 
-################ Langchain Tools ################
+# ##### Catalog RAG Tool #####
+class RagToolSchema(BaseModel):
+    query: str 
 
-@tool()
-def search_brands(min_price: float = 0, max_price: float = 0, brand: str = ""):
+@tool(args_schema=RagToolSchema, response_format="content_and_artifact")
+def catalog_retriever(query: str):
+    """Retrieve information to help answer a question.
+
+        Args
+        - query: question in English
     """
-    Tool name: search_brands
-    Returns available vehicle's brands in catalog
+    logger.info(f"Calling catalog_retriever with: {query}")    
+    retriever = catalog_manager.as_retriever(
+        search_type="similarity_score_threshold",
+        search_kwargs={
+            "score_threshold": settings.VCATALOG_SIMILARITY_SCORE_THRESHOLD, 
+            "k": settings.VCATALOG_RESULTS_TOP_K
+        },
+    )
+    retrieved_docs = retriever.invoke(query)
+    serialized = "\n\n".join(
+        (f"Source: {doc.metadata}\nContent: {doc.page_content}")
+        for doc in retrieved_docs
+    )
 
-    Args:
-        min_price: Min vehicle price. Optional filter
-        max_price: Max vehicle price. Optional filter
-        brand: Brand. Optional filter
-    """
-    logger.info("Calling brands API")
-
-    url = f"http://apiserver:8090/brands?min_price={min_price}&max_price={max_price}&brand={brand}"
-    response = requests.get(url)
-
-    # Check the status code
-    if response.status_code == 200:
-        # Parse the JSON response
-        data = response.json()
-        logger.info("GET request successful:")
-        logger.info(data)
-        return data
-    else:
-        print(f"GET request failed with status code: {response.status_code}")
-
-
-@tool()
-def search_vehicles(min_price: float = 0, max_price: float = 0, brand: str = ""):
-    """Returns available vehicle's brands in catalog
-    """
-    logger.info("Calling vehicles API")
-
-    url = f"http://apiserver:8090/vehicles?min_price={min_price}&max_price={max_price}&brand={brand}"
-    response = requests.get(url)
-
-    # Check the status code
-    if response.status_code == 200:
-        # Parse the JSON response
-        data = response.json()
-        logger.info("GET request successful:")
-        logger.info(data)
-        return data
-    else:
-        print(f"GET request failed with status code: {response.status_code}")
-
-
-@tool()
-def financing_plans_calculator(vehicle_price: float = 0):
-    """
-    Tool name: financing_plans_calculator
-    Provide financial plan options based on vehicle price
-
-    Args:
-        vehicle_price: Vehicle price. Optional
-    """
-    logger.info("Calling Financing API")
-
-    url = f"http://apiserver:8090/financing_plans?vehicle_price={vehicle_price}"
-    response = requests.get(url)
-
-    # Check the status code
-    if response.status_code == 200:
-        # Parse the JSON response
-        data = response.json()
-        logger.info("GET request successful:")
-        logger.info(data)
-        return data
-    else:
-        print(f"GET request failed with status code: {response.status_code}")
+    for d in retrieved_docs:
+        logger.info(d)
+    return serialized, retrieved_docs
 
 
 @tool()

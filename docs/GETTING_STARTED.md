@@ -75,7 +75,7 @@ Para bajar la aplicación y eliminando el contenido generado, simplemente ejecut
 make agent-delete
 ```
 
-Esto bajar la aplicación utilizando `docker compose` y eliminará las bases de datos creadas localmente (directorios `short_term_memory` y `long_term_memory`)
+Esto bajar la aplicación utilizando `docker compose` y eliminará las bases de datos creadas localmente (directorios `short_term_memory` y `knowledge_data_store`)
 
 Para mas detalle ver [Makefile](../Makefile).
 

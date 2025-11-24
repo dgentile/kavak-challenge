@@ -34,7 +34,7 @@ class VectorStore:
 
     REQUIRED_ENV_VARS = ["QDRANT_URL", "QDRANT_API_KEY"]
     EMBEDDING_MODEL = "all-MiniLM-L6-v2"
-    COLLECTION_NAME = "long_term_memory"
+    COLLECTION_NAME = "customer_knowledge"
     SIMILARITY_THRESHOLD = 0.9  # Threshold for considering memories as similar
 
     _instance: Optional["VectorStore"] = None

@@ -16,7 +16,7 @@ agent-stop:
 	docker compose stop
 
 agent-delete:
-	@if [ -d "long_term_memory" ]; then rm -rf long_term_memory; fi
+	@if [ -d "knowledge_data_store" ]; then rm -rf knowledge_data_store; fi
 	@if [ -d "short_term_memory" ]; then rm -rf short_term_memory; fi
 	docker compose down
 
