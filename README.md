@@ -48,7 +48,21 @@ https://www.kavak.com/mx/blog/sedes-de-kavak-en-mexico
 
 ## Documentación
 
-[Documentación del proyecto](./docs/KAVAK_AGENT.md)
+### Releases
+#### [Agent v1 Doc](./docs/KAVAK_AGENT.md) (primer release)
+
+#### [Agent v2 Doc](./docs/KAVAK_AGENT_V2.md) (versión actual)
+    #### Cambios
+
+    * Fix problema con event loop al cargar las herramientas MCP
+    * Integración con LangFuse: Workflow (agent graph) Tracing
+    * Nueva RAG tool para acceder al catalogo de vehiculos. 
+        - Reemplaza la solución inicial implementada como una API restful
+    
+Si ya tenias funcionando la version 1, es necesario incluir nuevas variables de entorno. Ver [GETTING STARTED](./docs/GETTING_STARTED.md#desde-la-versión-1)
+
+
+## Primeros Pasos
 
 Para comenzar seguir los pasos descriptions en [GETTING STARTED](./docs/GETTING_STARTED.md)
 
