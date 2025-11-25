@@ -45,8 +45,6 @@ def catalog_retriever(query: str):
         for doc in retrieved_docs
     )
 
-    for d in retrieved_docs:
-        logger.info(d)
     return serialized, retrieved_docs
 
 
